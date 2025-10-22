@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career | Magizh Builders</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #fff;
+    }
+    /* Navbar */
+    .navbar {
+      background-color: #013a63;
+      padding: 10px 80px;
+    }
+    .navbar-brand img {
+      height: 45px;
+    }
+    .navbar-nav .nav-link {
+      color: #fff !important;
+      font-weight: 500;
+      margin: 0 12px;
+    }
+    .navbar-nav .nav-link:hover {
+      text-decoration: none;
+      color:white;
+    }
+    .login-link {
+      color: #fff;
+      font-weight: 600;
+      margin-left: 20px;
+      text-decoration: none;
+    }
+
+
+    /* Hero Section */
+    .hero {
+      background: url('images/pexels-pixabay-248877.jpg') no-repeat center center/cover;
+      color: white;
+      background-color: skyblue;
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    .hero h5 {
+      color: #ffee58;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-top: 10px;
+    }
+
+    /* About Section */
+    .about {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .about h2 {
+      font-size: 1.8rem;
+      font-weight: 400;
+    }
+
+    .about h3 {
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .about p {
+      font-size: 14px;
+      color: #444;
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+
+    /* HR Section */
+    .hr-section {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .hr-section h5 {
+      font-weight: 500;
+    }
+
+    .hr-section p {
+      font-weight: 600;
+    }
+
+    /* Job Cards */
+    .job-card {
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 30px 20px;
+      text-align: center;
+      background-color: white;
+      transition: all 0.3s ease;
+    }
+
+    .job-card:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transform: translateY(-5px);
+    }
+
+    .job-icon {
+      font-size: 50px;
+      color: #002d3d;
+      margin-bottom: 10px;
+    }
+
+    .job-card h6 {
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .job-card p {
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .btn-apply {
+      background-color: #1a237e;
+      color: white;
+      border-radius: 6px;
+      padding: 8px 20px;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-apply:hover {
+      background-color: #0d1455;
+      color: white;
+    }
+
+    /* Gallery Section */
+    .gallery-section {
+      padding: 60px 0;
+    }
+
+    .gallery-section .gallery-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-left: 30px;
+    }
+
+    .gallery-section h4 {
+      font-weight: 700;
+    }
+
+    .gallery-section p {
+      color: #444;
+      font-size: 15px;
+      margin-top: 10px;
+    }
+
+    .gallery-img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      object-fit: cover;
+    }
+    /* Footer */
+    footer {
+      background-color: #013a63;
+      color: #fff;
+      padding: 50px 80px;
+    }
+    footer h5 {
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+    footer ul {
+      list-style: none;
+      padding: 0;
+    }
+    footer ul li {
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+    footer ul li a {
+      color: #fff;
+      text-decoration: none;
+    }
+    footer ul li a:hover {
+      text-decoration: underline;
+    }
+    footer .logo-text {
+      font-size: 20px;
+      font-weight: 600;
+    }
+    footer .footer-logo img {
+      height: 50px;
+      margin-bottom: 10px;
+    }
+    a{
+      text-decoration: none;
+      color:white;
+    }
+
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero {
+        padding: 70px 15px;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+      .gallery-section .gallery-text {
+        padding-left: 0;
+        margin-top: 20px;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .navbar-brand {
+        font-size: 1rem;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .about h2 {
+        font-size: 1.3rem;
+      }
+      .job-icon {
+        font-size: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+   <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">
+        <img src="images/logo.jpg" alt="logo">
+      </a>
+      <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="career.html">Career</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About us</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact us</a></li>
+        </ul>
+      </div>
+      <a href="login.html" class="login-link">Login</a><a href="signup.html">/Signup</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h5>Success Path</h5>
+    <h1>Build Your Career</h1>
+    <p>Your Future begins Here!</p>
+  </section>
+
+  <!-- About / HR Section -->
+  <section class="about">
+    <h2>Create Your Destiny with</h2>
+    <h3>Magizh Builders</h3>
+    <p>Join us to craft exceptional homes and create lasting impression. Explore current openings and grow with us today.</p>
+  </section>
+
+  <div class="hr-section">
+    <h5>HR</h5>
+    <p>Vasanth Kumar</p>
+  </div>
+
+  <!-- Job Cards Section -->
+  <div class="container pb-5">
+    <div class="row justify-content-center g-4">
+      <div class="col-md-6 col-lg-5">
+        <div class="job-card">
+          <div class="job-icon">👤</div>
+          <h6>Admin</h6>
+          <p>Chennai</p>
+          <a href="#" class="btn-apply">Apply Now</a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-5">
+        <div class="job-card">
+          <div class="job-icon">👤</div>
+          <h6>Digital & Marketing</h6>
+          <p>Chennai</p>
+          <a href="#" class="btn-apply">Apply Now</a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-5">
+        <div class="job-card">
+          <div class="job-icon">👤</div>
+          <h6>Civil Engineer</h6>
+          <p>Chennai</p>
+          <a href="#" class="btn-apply">Apply Now</a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-5">
+        <div class="job-card">
+          <div class="job-icon">👤</div>
+          <h6>Quality Surveyor</h6>
+          <p>Chennai</p>
+          <a href="#" class="btn-apply">Apply Now</a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-5">
+        <div class="job-card">
+          <div class="job-icon">👤</div>
+          <h6>Human Resources</h6>
+          <p>Chennai</p>
+          <a href="#" class="btn-apply">Apply Now</a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-5">
+        <div class="job-card">
+          <div class="job-icon">👤</div>
+          <h6>Other</h6>
+          <p>Chennai</p>
+          <a href="#" class="btn-apply">Apply Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Section -->
+  <section class="gallery-section container">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <div class="row">
+          <div class="col-6">
+            <img src="images/0eb4b8fe077c9dd8e6e3449234405ab2.jpg" class="gallery-img">
+            <img src="images/careeer image2.jpeg" class="gallery-img">
+          </div>
+          <div class="col-6 p-5">
+            <img src="images/career image3.jpeg" class="gallery-img">
+            <img src="images/team3.jpg" class="gallery-img">
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 gallery-text">
+        <h4>Make your Dreams Fulfill</h4>
+        <p>Celebrating milestones, sharing moments.<br>
+         Explore the media stories that highlight<br>
+         our journey of excellence.</p>
+      </div>
+    </div>
+  </section>
+<!-- Footer -->
+  <footer>
+    <div class="row">
+      <div class="col-md-3 footer-logo">
+        <img src="images/logo.jpg" alt="Logo">
+        <div class="logo-text">Magizh Builders</div>
+      </div>
+      <div class="col-md-3">
+        <h5>Pricing</h5>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Add Properties</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Licence agreement</a></li>
+          <li><a href="#">Terms of use</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h5>Get In Touch</h5>
+        <ul>
+          <li>39, Kodambakkam Road,<br>
+            Ehtiraj Nagar, West Mambalam,<br>
+            Chennai - 600033, Tamilnadu, India.</li>
+          <li>📞 +91 123 456 789</li>
+          <li>✉️ info@magizhbuilders.com</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magizh Builders</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fff;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #003247;
+      padding: 0.6rem 1rem;
+    }
+    .navbar-brand img {
+      width: 42px;
+      height: 42px;
+    }
+    .navbar-nav .nav-link {
+      color: #fff;
+      font-size: 14px;
+      margin-right: 20px;
+    }
+    .navbar-nav .nav-link:hover {
+      color: #ffc107;
+    }
+    .navbar .login-link {
+      color: #fff;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(to right, #e9f4fa, #d6e9f3);
+      padding: 50px 0;
+    }
+    .hero .container {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .hero-img img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    /* Stats Section */
+    .stats-section {
+      position: relative;
+      background-color: #fff;
+      text-align: center;
+      padding: 100px 0 120px;
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 150px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .stat-circle {
+      width: 220px;
+      height: 220px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-weight: 700;
+      font-size: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Curves */
+    .curve {
+      position: absolute;
+      width: 270px;
+      height: 190px;
+      border: 10px solid #d62027;
+      border-bottom: none;
+      border-radius: 150px 150px 0 0;
+      z-index: 1;
+    }
+
+    .curve.down {
+      border: 10px solid #d62027;
+      border-top: none;
+      border-radius: 0 0 150px 150px;
+    }
+
+    /* Corrected positioning — curves now centered around each circle */
+    .curve1 {
+      top: 30px;
+      left: calc(40% - 300px); /* 1st circle position */
+    }
+    .curve2 {
+      top: 200px;
+      left: 49%; /* 2nd circle position */
+      transform: translateX(-50%);
+    }
+    .curve3 {
+      top: 30px;
+      left: calc(48% + 400px); /* 3rd circle position */
+      transform: translateX(-50%);
+    }
+
+    
+    
+    @media (max-width: 992px) {
+      .stats-row {
+        flex-direction: column;
+        gap: 50px;
+      }
+      .curve {
+        display:none;
+      }
+    }
+
+/* Builders Promoters Section */
+.builders-promoters {
+  background-color: #fff;
+}
+
+.builders-promoters h5 {
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+}
+
+.builders-promoters p {
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+/* Ongoing Projects Section */
+.ongoing-projects {
+  background-color: #fff;    
+}
+
+.project-box {
+  width: 80%;
+  max-width: 900px;
+  background-color: #004d3d; 
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.project-image {
+  width: 55%;
+  height: 55vh;
+  object-fit: cover;
+}
+
+.project-details {
+  width: 50%;
+  background-color: #004d3d;
+  font-size: 0.95rem;
+}
+
+.project-details h6 {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.project-details p {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+  .project-box {
+    flex-direction: column;
+  }
+  .project-image, .project-details {
+    width: 100%;
+  }
+}
+
+/* ===== Testimonials Full Image Section ===== */
+.testimonials-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ===== Footer Section ===== */
+.footer {
+  background-color: #004d73; /* same dark blue as screenshot */
+}
+
+.footer h5,
+.footer h6 {
+  color: #fff;
+}
+
+.footer p {
+  color: #d6d6d6;
+  line-height: 1.6;
+}
+
+.footer-link {
+  color: #d6d6d6;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.footer-link:hover {
+  color: #fff;
+}
+
+.footer i {
+  color: #fff;
+  font-size: 0.9rem;
+}
+a{
+  text-decoration: none;
+  color:white;
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <img src="images/logo.jpg" alt="Logo">
+      </a>
+      <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="career.html">Career</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About us</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact us</a></li>
+        </ul>
+      </div>
+      <a href="login.html" class="login-link"><b>Login</b></a><a href="signup.html">/Signup</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-img">
+        <img src="images/Frame 13.png" alt="Hero House">
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section">
+    <!-- Curves behind circles -->
+    <div class="curve curve1"></div>
+    <div class="curve down curve2"></div>
+    <div class="curve curve3"></div>
+
+    <div class="stats-row">
+      <div class="stat-circle">
+        <div>300</div>
+        <div>Completed</div>
+        <div>Projects</div>
+      </div>
+      <div class="stat-circle">
+        <div>10+</div>
+        <div>upcoming</div>
+        <div>Projects</div>
+      </div>
+      <div class="stat-circle">
+        <div>03+</div>
+        <div>Cities in</div>
+        <div>Tamilnadu</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Builders Promoters Section ===== -->
+<section class="builders-promoters py-5 text-center">
+  <div class="container">
+    <h5 class="fw-bold mb-3">BUILDERS PROMOTERS</h5>
+    <p class="text-muted mb-2" style="max-width: 700px; margin: 0 auto;">
+      Welcome to <strong>MAGIZH Builders</strong>, a premium builder in Chennai for luxury apartments, homes and other buildings.
+      We are also known for our professional approach to construction and services.<br><br>
+      As one of the most reputed builders in Chennai, we pride ourselves on delivering quality homes to our customers
+      at a great value. We have developed a name in the market as quality builders, which we aim to uphold further with each
+      home we build. We are also Chennai’s leading flat promoters.<br><br>
+      Browse our completed projects to understand our superior service and quality. Then pick a beautiful home from our current
+      and upcoming projects section.
+    </p>
+    <button class="btn btn-dark mt-4 px-4 py-2">Read More</button>
+  </div>
+</section>
+
+<!-- ===== Ongoing Projects Section ===== -->
+<section class="ongoing-projects py-5 text-center">
+  <div class="container">
+    <h5 class="fw-bold mb-4">ONGOING PROJECTS</h5>
+    <div class="project-box d-flex flex-column flex-md-row align-items-center justify-content-center mx-auto">
+      <img src="images/202505091144-new-project-20.jpg" alt="SAI Hardik" class="project-image img-fluid" />
+      <div class="project-details text-start text-white p-4">
+        <h6 class="mb-2">SAI Hardik</h6>
+        <p class="fw-bold text-warning mb-3">East Tambaram</p>
+        <ul class="list-unstyled mb-0">
+          <li>• 19 Apartment</li><br>
+          <li>• 99 L* Onwards</li><br>
+          <li>• 1195-1467 SQ.FT</li><br>
+          <li>• S+5 Floors</li><br>
+          <li>• 2 & 3 BHK</li><br>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== Testimonials Section (Full Image) ===== -->
+<section class="testimonials-image py-5 text-center">
+    <div class="container">
+    <h5 class="fw-bold mb-4">Testimonials</h5>
+  <img src="images/Frame 57.png" alt="Happy Customers" class="img-fluid w-100">
+  </div>
+</section>
+
+<!-- ===== Footer Section ===== -->
+<footer class="footer py-5 text-white">
+  <div class="container">
+    <div class="row gy-4">
+      <!-- Logo and About -->
+      <div class="col-md-4">
+        <h5 class="fw-bold mb-3">Magizh Builders</h5>
+        <p class="small mb-0">
+          Building your dream homes with quality, trust, and excellence.
+        </p>
+      </div>
+
+      <!-- Menu -->
+      <div class="col-md-2">
+        <h6 class="fw-bold mb-3">Pricing</h6>
+        <ul class="list-unstyled">
+          <li><a href="#" class="footer-link">About</a></li>
+          <li><a href="#" class="footer-link">Add Properties</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div class="col-md-3">
+        <h6 class="fw-bold mb-3">Legal</h6>
+        <ul class="list-unstyled">
+          <li><a href="#" class="footer-link">Privacy Policy</a></li>
+          <li><a href="#" class="footer-link">License Agreement</a></li>
+          <li><a href="#" class="footer-link">Terms of Use</a></li>
+          <li><a href="#" class="footer-link">Cookie Policy</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-md-3">
+        <h6 class="fw-bold mb-3">Get In Touch</h6>
+        <p class="small mb-1">
+          29, Kodambakkam Road,<br>
+          Elinj Nagar, West Tambaram,<br>
+          Chennai - 600033, Tamil Nadu, India.
+        </p>
+        <p class="small mb-1"><i class="bi bi-telephone-fill me-2"></i> +91 123 456 789</p>
+        <p class="small mb-0"><i class="bi bi-envelope-fill me-2"></i> info@magizhbuilders.com</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
